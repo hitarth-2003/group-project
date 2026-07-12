@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cloudstoragedb
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+aws:
+  region: ap-south-1
+  accessKey: ${AWS_ACCESS_KEY_ID}
+  secretKey: ${AWS_SECRET_ACCESS_KEY}
+  s3:
+    bucket-name: cloud-storage-bucket-2026
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+spring.servlet.multipart:
+  max-file-size: 100MB
+  max-request-size: 100MB
+
+cloudvault:
+  storage-quota-bytes: 10737418240
+  trash-retention-days: 30
